@@ -16,9 +16,11 @@ Capturas de pantalla
 
 Agrega aquí tus capturas, por ejemplo en una carpeta screenshots/:
 
-![Pantalla principal](screenshots/principal.png)
-![Submenú](screenshots/submenu.png)
-![Instrucciones](screenshots/instrucciones.png)
+<p align="center">
+  <img src="screenshots/principal.png" width="200" alt="Pantalla principal">
+  <img src="screenshots/submenu.png" width="200" alt="Submenú">
+  <img src="screenshots/instrucciones.png" width="200" alt="Instrucciones">
+</p>
 Cómo instalarla
 Opción 1: Instalar el APK
 Descarga el archivo app-debug.apk.
