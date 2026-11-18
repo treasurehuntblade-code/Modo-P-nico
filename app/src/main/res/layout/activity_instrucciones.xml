@@ -60,12 +60,13 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Contenedor desplazable para los pasos -->
+    <!-- Un solo paso a la vez -->
     <ScrollView
+        android:id="@+id/scrollPaso"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:padding="20dp"
-        app:layout_constraintBottom_toTopOf="@+id/contenedor911Instrucciones"
+        app:layout_constraintBottom_toTopOf="@+id/filaBotonesPaso"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topBarInstrucciones">
@@ -79,18 +80,85 @@
             app:strokeColor="@color/rojo_vino"
             app:strokeWidth="2dp">
 
-            <TextView
-                android:id="@+id/txtContenidoPasos"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="6dp"
-                android:padding="20dp"
-                android:text="Pasos de primeros auxilios..."
-                android:textColor="@color/rojo_vino"
-                android:textSize="17sp" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/txtContadorPaso"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Paso 1 de 5"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Imagen del paso (se activa cuando estén las ilustraciones) -->
+                <ImageView
+                    android:id="@+id/imgPaso"
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="Imagen del paso"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtContenidoPasos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="6dp"
+                    android:text="Paso"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
     </ScrollView>
+
+    <!-- Botones Atrás / Siguiente -->
+    <LinearLayout
+        android:id="@+id/filaBotonesPaso"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/contenedor911Instrucciones"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnAtras"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/rosa_palido"
+            android:text="ATRÁS"
+            android:textColor="@color/rojo_vino"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSiguiente"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/rojo_vino"
+            android:text="SIGUIENTE"
+            android:textColor="@color/fondo_calido"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Botón 911 fijo abajo -->
     <include

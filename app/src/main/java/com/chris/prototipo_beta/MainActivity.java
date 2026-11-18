@@ -49,48 +49,56 @@ public class MainActivity extends AppCompatActivity {
             "Fractura expuesta\n(con sangre)"
     };
 
+    private static final int[] IMAGENES_FRACTURA = {
+            R.drawable.img_fractura_brazo,
+            R.drawable.img_fractura_cuello,
+            R.drawable.img_fractura_cadera,
+            R.drawable.img_fractura_expuesta
+    };
+
     private final Emergencia[] emergencias = {
             new Emergencia("Atragantamiento", R.drawable.img_atragantamiento, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
                     "ahogo", "se ahoga", "asfixia", "comida atorada", "no puede respirar",
                     "garganta", "tragando", "heimlich", "bebe ahogandose", "atoro"
             }),
-            new Emergencia("Ataque al corazón", R.drawable.img_ataquecorazon, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
+            new Emergencia("Ataque cardíaco", R.drawable.img_ataquecorazon, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
                     "infarto", "pecho", "dolor de pecho", "paro", "paro cardiaco",
-                    "corazon", "desmayo", "no respira", "rcp", "brazo izquierdo", "presion"
+                    "corazon", "desmayo", "no respira", "rcp", "brazo izquierdo", "presion", "ataque al corazon", "cardiaco"
             }),
-            new Emergencia("Intoxicación", R.drawable.img_envenenamiento, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
+            new Emergencia("Envenenamiento", R.drawable.img_envenenamiento, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
                     "envenenamiento", "veneno", "tomo cloro", "pastillas", "medicamento",
-                    "comida echada a perder", "vomito", "gas", "quimico", "sobredosis", "alergia"
+                    "comida echada a perder", "vomito", "gas", "quimico", "sobredosis", "alergia", "intoxicacion"
             }),
-            new Emergencia("Fracturas", R.drawable.img_fractura, ZONAS_FRACTURA, null, new String[]{
+            new Emergencia("Fractura", R.drawable.img_fractura, ZONAS_FRACTURA, IMAGENES_FRACTURA, new String[]{
                     "hueso roto", "se rompio", "quebro", "zafadura", "esguince",
                     "torcedura", "no puede mover", "brazo roto", "pierna rota", "cuello", "espalda"
             }),
-            new Emergencia("Heridas abiertas", R.drawable.img_heridas, null, null, new String[]{
+            new Emergencia("Heridas", R.drawable.img_heridas, null, null, new String[]{
                     "cortada", "sangre", "sangrado", "hemorragia", "cuchillo",
                     "vidrio", "raspon profundo", "se corto", "desangrando", "mordida", "abierta"
             }),
-            new Emergencia("Quemaduras", R.drawable.img_quemadura, null, null, new String[]{
+            new Emergencia("Quemadura", R.drawable.img_quemadura, null, null, new String[]{
                     "quemo", "fuego", "agua hirviendo", "aceite", "sol",
-                    "ampolla", "plancha", "estufa", "electricidad", "toques", "lumbre"
+                    "ampolla", "plancha", "estufa", "electricidad", "toques", "lumbre", "quemaduras"
             }),
-            new Emergencia("Golpes de calor", R.drawable.img_golpecalor, null, null, new String[]{
+            new Emergencia("Golpe de calor", R.drawable.img_golpecalor, null, null, new String[]{
                     "insolacion", "mucho calor", "deshidratacion", "mareo por calor",
                     "solazo", "bochorno", "fiebre alta", "sudoracion", "calor"
             }),
-            new Emergencia("Crisis de ansiedad o pánico", R.drawable.img_ansiedad, null, null, new String[]{
+            new Emergencia("Ataque de ansiedad", R.drawable.img_ansiedad, null, null, new String[]{
                     "nervios", "ataque de panico", "ansiedad", "hiperventilando",
-                    "falta el aire", "temblando", "miedo", "estres", "alterado", "no se calma"
+                    "falta el aire", "temblando", "miedo", "estres", "alterado", "no se calma", "crisis", "panico"
             }),
             new Emergencia("Picaduras de insectos", R.drawable.img_picaduras, null, null, new String[]{
                     "piquete", "picadura", "abeja", "avispa", "alacran",
                     "arana", "mosquito", "zancudo", "roncha", "aguijon", "hormiga", "bicho"
             }),
-            new Emergencia("Contusiones", R.drawable.img_contusiones, null, null, new String[]{
+            new Emergencia("Golpe en la cabeza", R.drawable.img_contusiones, null, null, new String[]{
                     "golpe", "golpe en la cabeza", "chichon", "moreton", "caida",
-                    "machucon", "se pego", "choque", "inflamacion", "cabeza"
+                    "machucon", "se pego", "choque", "inflamacion", "cabeza", "contusion", "contusiones", "traumatismo"
             })
     };
+
     private final ActivityResultLauncher<Intent> vozLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {

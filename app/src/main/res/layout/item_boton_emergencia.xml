@@ -20,6 +20,18 @@
         android:contentDescription="Boton de emergencia"
         android:scaleType="centerCrop" />
 
+    <!-- Nombre en texto: solo se muestra si la emergencia no tiene imagen -->
+    <TextView
+        android:id="@+id/txtTituloBoton"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="12dp"
+        android:textColor="@color/rojo_vino"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <View
         android:id="@+id/fillBoton"
         android:layout_width="match_parent"
